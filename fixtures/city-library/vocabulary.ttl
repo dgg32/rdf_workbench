@@ -1,0 +1,57 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix lib:  <https://example.org/library/ontology/> .
+@prefix voc:  <https://example.org/library/vocabulary/> .
+@prefix data: <https://example.org/library/data/> .
+
+# City library demo: SKOS vocabularies with English and Japanese labels.
+
+voc:scheme-subject a skos:ConceptScheme ;
+    skos:prefLabel "Subjects"@en , "主題"@ja ;
+    skos:hasTopConcept voc:sub-science , voc:sub-fiction .
+
+voc:sub-science a skos:Concept ;
+    skos:inScheme voc:scheme-subject ; skos:topConceptOf voc:scheme-subject ;
+    skos:prefLabel "Science"@en , "科学"@ja .
+
+voc:sub-astronomy a skos:Concept ;
+    skos:inScheme voc:scheme-subject ; skos:broader voc:sub-science ;
+    skos:prefLabel "Astronomy"@en , "天文学"@ja ;
+    skos:altLabel "Stargazing"@en , "星空観察"@ja .
+
+voc:sub-biology a skos:Concept ;
+    skos:inScheme voc:scheme-subject ; skos:broader voc:sub-science ;
+    skos:prefLabel "Biology"@en , "生物学"@ja ;
+    skos:altLabel "Life science"@en .
+
+voc:sub-fiction a skos:Concept ;
+    skos:inScheme voc:scheme-subject ; skos:topConceptOf voc:scheme-subject ;
+    skos:prefLabel "Fiction"@en , "小説"@ja .
+
+voc:sub-crime a skos:Concept ;
+    skos:inScheme voc:scheme-subject ; skos:broader voc:sub-fiction ;
+    skos:prefLabel "Crime fiction"@en , "推理小説"@ja ;
+    skos:altLabel "Whodunit"@en , "ミステリー"@ja .
+
+voc:sub-historical a skos:Concept ;
+    skos:inScheme voc:scheme-subject ; skos:broader voc:sub-fiction ;
+    skos:prefLabel "Historical fiction"@en , "歴史小説"@ja .
+
+# --- Audiences ---------------------------------------------------------------
+
+voc:scheme-audience a skos:ConceptScheme ;
+    skos:prefLabel "Audiences"@en , "対象読者"@ja ;
+    skos:hasTopConcept voc:aud-adults , voc:aud-children .
+
+voc:aud-adults a skos:Concept ;
+    skos:inScheme voc:scheme-audience ; skos:topConceptOf voc:scheme-audience ;
+    skos:prefLabel "Adults"@en , "一般"@ja .
+
+voc:aud-children a skos:Concept ;
+    skos:inScheme voc:scheme-audience ; skos:topConceptOf voc:scheme-audience ;
+    skos:prefLabel "Children"@en , "児童"@ja .

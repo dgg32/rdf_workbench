@@ -1,0 +1,8 @@
+topLabel,subjectLabel,book,title
+Fiction,Crime fiction,data:book-003,The Locked Lighthouse
+Fiction,Crime fiction,data:book-err-03,The Vanished Atlas
+Fiction,Fiction,data:book-err-01,Untitled Donation
+Fiction,Historical fiction,data:book-004,Salt Road
+Science,Astronomy,data:book-001,The Quiet Telescope
+Science,Astronomy,data:book-005,Comets for Beginners
+Science,Biology,data:book-002,Moss and Lichen

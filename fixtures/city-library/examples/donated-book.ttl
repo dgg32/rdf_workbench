@@ -1,0 +1,22 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix lib:  <https://example.org/library/ontology/> .
+@prefix voc:  <https://example.org/library/vocabulary/> .
+@prefix data: <https://example.org/library/data/> .
+
+# An extra data file, switched off by default: one donated book. It adds no SHACL violations.
+
+data:donation-2026-10-03 a lib:Donation ; rdfs:label "Donation of 3 October 2026"@en .
+
+data:book-006 a lib:Book ;
+    lib:title "A Field Guide to Clouds"@en ;
+    lib:writtenBy data:author-okafor ;
+    lib:hasSubject voc:sub-science ;
+    lib:acquiredOn "2026-10-03"^^xsd:date ;
+    lib:status "Available" ;
+    lib:receivedIn data:donation-2026-10-03 .

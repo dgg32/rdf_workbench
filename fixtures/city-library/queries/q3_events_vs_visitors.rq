@@ -1,0 +1,9 @@
+# Event attendance next to the yearly report; branches with an invalid visitor count are left out.
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX lib:  <https://example.org/library/ontology/>
+SELECT ?branchLabel ?visitors ?budget ?attendance WHERE {
+  ?report lib:forBranch ?branch ; lib:visitors ?visitors ; lib:budgetEUR ?budget .
+  ?branch rdfs:label ?branchLabel . FILTER(LANG(?branchLabel) = "en" && ?visitors >= 0)
+  { SELECT ?branch (SUM(?n) AS ?attendance) WHERE { ?e lib:heldAt ?branch ; lib:attendance ?n } GROUP BY ?branch }
+} ORDER BY ?branchLabel

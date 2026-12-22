@@ -1,0 +1,86 @@
+@prefix data: <https://example.org/library/data/> .
+@prefix lib: <https://example.org/library/ontology/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix voc: <https://example.org/library/vocabulary/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode data:book-err-01 ;
+            sh:resultMessage "R1: A book needs exactly one lib:acquiredOn of type xsd:date."@en,
+                "R1: 図書には xsd:date 型の lib:acquiredOn がちょうど1件必要です。"@ja ;
+            sh:resultPath lib:acquiredOn ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape [ sh:datatype xsd:date ;
+                    sh:maxCount 1 ;
+                    sh:message "R1: A book needs exactly one lib:acquiredOn of type xsd:date."@en,
+                        "R1: 図書には xsd:date 型の lib:acquiredOn がちょうど1件必要です。"@ja ;
+                    sh:minCount 1 ;
+                    sh:path lib:acquiredOn ] ],
+        [ a sh:ValidationResult ;
+            sh:focusNode data:book-err-01 ;
+            sh:resultMessage "R1: A book needs at least one lib:writtenBy that is a lib:Author."@en,
+                "R1: 図書には lib:Author を指す lib:writtenBy が1件以上必要です。"@ja ;
+            sh:resultPath lib:writtenBy ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape [ sh:class lib:Author ;
+                    sh:message "R1: A book needs at least one lib:writtenBy that is a lib:Author."@en,
+                        "R1: 図書には lib:Author を指す lib:writtenBy が1件以上必要です。"@ja ;
+                    sh:minCount 1 ;
+                    sh:path lib:writtenBy ] ],
+        [ a sh:ValidationResult ;
+            sh:focusNode data:report-2025-hillside-err ;
+            sh:resultMessage "R3: lib:visitors must be one non-negative xsd:integer."@en,
+                "R3: lib:visitors は0以上の xsd:integer 1件でなければなりません。"@ja ;
+            sh:resultPath lib:visitors ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinInclusiveConstraintComponent ;
+            sh:sourceShape [ sh:datatype xsd:integer ;
+                    sh:maxCount 1 ;
+                    sh:message "R3: lib:visitors must be one non-negative xsd:integer."@en,
+                        "R3: lib:visitors は0以上の xsd:integer 1件でなければなりません。"@ja ;
+                    sh:minCount 1 ;
+                    sh:minInclusive 0 ;
+                    sh:path lib:visitors ] ;
+            sh:value -450 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode data:book-err-03 ;
+            sh:resultMessage "R4: A withdrawn book needs a lib:hasDisposal."@en,
+                "R4: 除籍された図書には lib:hasDisposal が必要です。"@ja ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:OrConstraintComponent ;
+            sh:sourceShape lib:WithdrawnBookShape ;
+            sh:value data:book-err-03 ],
+        [ a sh:ValidationResult ;
+            sh:detail [ a sh:ValidationResult ;
+                    sh:focusNode "Space stuff" ;
+                    sh:resultMessage "Value is not of Node Kind sh:IRI" ;
+                    sh:resultSeverity sh:Violation ;
+                    sh:sourceConstraintComponent sh:NodeKindConstraintComponent ;
+                    sh:sourceShape lib:SubjectConceptShape ;
+                    sh:value "Space stuff" ],
+                [ a sh:ValidationResult ;
+                    sh:focusNode "Space stuff" ;
+                    sh:resultMessage "Node Literal(\"Space stuff\")->skos:inScheme does not contain a value in the set: ['voc:scheme-subject']" ;
+                    sh:resultPath skos:inScheme ;
+                    sh:resultSeverity sh:Violation ;
+                    sh:sourceConstraintComponent sh:HasValueConstraintComponent ;
+                    sh:sourceShape [ sh:hasValue voc:scheme-subject ;
+                            sh:path skos:inScheme ] ] ;
+            sh:focusNode data:book-err-02 ;
+            sh:resultMessage "R2: lib:hasSubject must point to a concept of voc:scheme-subject, not to a text."@en,
+                "R2: lib:hasSubject は文字列ではなく voc:scheme-subject の概念を指す必要があります。"@ja ;
+            sh:resultPath lib:hasSubject ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:NodeConstraintComponent ;
+            sh:sourceShape [ sh:message "R2: lib:hasSubject must point to a concept of voc:scheme-subject, not to a text."@en,
+                        "R2: lib:hasSubject は文字列ではなく voc:scheme-subject の概念を指す必要があります。"@ja ;
+                    sh:minCount 1 ;
+                    sh:node lib:SubjectConceptShape ;
+                    sh:path lib:hasSubject ] ;
+            sh:value "Space stuff" ] .
+

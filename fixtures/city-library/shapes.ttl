@@ -1,0 +1,87 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix lib:  <https://example.org/library/ontology/> .
+@prefix voc:  <https://example.org/library/vocabulary/> .
+@prefix data: <https://example.org/library/data/> .
+
+# City library demo: SHACL shapes. Rules R1 to R4 each catch a deliberate error in data.ttl.
+
+lib:BookShape a sh:NodeShape ;
+    sh:targetClass lib:Book ;
+    rdfs:label "Book shape"@en ;
+    sh:property [
+        sh:path lib:writtenBy ;
+        sh:minCount 1 ;
+        sh:class lib:Author ;
+        sh:message "R1: A book needs at least one lib:writtenBy that is a lib:Author."@en ,
+                   "R1: 図書には lib:Author を指す lib:writtenBy が1件以上必要です。"@ja ;
+    ] ;
+    sh:property [
+        sh:path lib:acquiredOn ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:date ;
+        sh:message "R1: A book needs exactly one lib:acquiredOn of type xsd:date."@en ,
+                   "R1: 図書には xsd:date 型の lib:acquiredOn がちょうど1件必要です。"@ja ;
+    ] ;
+    sh:property [
+        sh:path lib:title ;
+        sh:minCount 1 ;
+        sh:uniqueLang true ;
+        sh:message "R1: A book needs a lib:title, at most one per language."@en ,
+                   "R1: 図書には lib:title が必要です（各言語1件まで）。"@ja ;
+    ] ;
+    sh:property [
+        sh:path lib:status ;
+        sh:in ( "Available" "OnLoan" "Withdrawn" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "R1: lib:status is one of Available, OnLoan, Withdrawn."@en ,
+                   "R1: lib:status は Available、OnLoan、Withdrawn のいずれか1つです。"@ja ;
+    ] ;
+    sh:property [
+        sh:path lib:hasSubject ;
+        sh:minCount 1 ;
+        sh:node lib:SubjectConceptShape ;
+        sh:message "R2: lib:hasSubject must point to a concept of voc:scheme-subject, not to a text."@en ,
+                   "R2: lib:hasSubject は文字列ではなく voc:scheme-subject の概念を指す必要があります。"@ja ;
+    ] .
+
+lib:SubjectConceptShape a sh:NodeShape ;
+    rdfs:label "Subject concept"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path skos:inScheme ; sh:hasValue voc:scheme-subject ] .
+
+lib:BranchReportShape a sh:NodeShape ;
+    sh:targetClass lib:BranchReport ;
+    rdfs:label "Branch report shape"@en ;
+    sh:property [
+        sh:path lib:visitors ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:message "R3: lib:visitors must be one non-negative xsd:integer."@en ,
+                   "R3: lib:visitors は0以上の xsd:integer 1件でなければなりません。"@ja ;
+    ] .
+
+# "If withdrawn, then disposed": SHACL Core has no if-then, so it is NOT withdrawn OR disposed.
+lib:WithdrawnBookShape a sh:NodeShape ;
+    sh:targetClass lib:Book ;
+    rdfs:label "Withdrawn books have a disposal record"@en ;
+    sh:or (
+        [ sh:not [ sh:property [ sh:path lib:status ; sh:hasValue "Withdrawn" ] ] ]
+        [ sh:property [ sh:path lib:hasDisposal ; sh:minCount 1 ] ]
+    ) ;
+    sh:message "R4: A withdrawn book needs a lib:hasDisposal."@en ,
+               "R4: 除籍された図書には lib:hasDisposal が必要です。"@ja .
+
+lib:EventShape a sh:NodeShape ;
+    sh:targetClass lib:Event ;
+    rdfs:label "Event shape"@en ;
+    sh:property [ sh:path lib:features ; sh:class lib:Book ; sh:message "R5: An event features books."@en , "R5: イベントで紹介するのは図書です。"@ja ] .

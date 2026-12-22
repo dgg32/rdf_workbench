@@ -1,0 +1,10 @@
+# Books rolled up to the top of the subject hierarchy (skos:broader*).
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX lib:  <https://example.org/library/ontology/>
+SELECT ?topLabel ?subjectLabel ?book ?title WHERE {
+  ?book a lib:Book ; lib:hasSubject ?subject ; lib:title ?title .
+  ?subject skos:broader* ?top ; skos:prefLabel ?subjectLabel .
+  ?top skos:topConceptOf ?scheme ; skos:prefLabel ?topLabel .
+  FILTER(LANG(?title) = "en" && LANG(?subjectLabel) = "en" && LANG(?topLabel) = "en")
+} ORDER BY ?topLabel ?subjectLabel ?book

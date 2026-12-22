@@ -1,0 +1,127 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix lib:  <https://example.org/library/ontology/> .
+@prefix voc:  <https://example.org/library/vocabulary/> .
+@prefix data: <https://example.org/library/data/> .
+
+# City library demo: instance data. Everything here is invented.
+# Four records contain a deliberate error each (or two), so that SHACL has something to find.
+
+# --- Authors and branches ----------------------------------------------------
+
+data:author-lindqvist a lib:Author ; rdfs:label "Ada Lindqvist"@en .
+data:author-moreau a lib:Author ; rdfs:label "Théo Moreau"@en .
+data:author-okafor a lib:Author ; rdfs:label "Ife Okafor"@en .
+
+data:branch-harbour a lib:Branch ; rdfs:label "Harbour Branch"@en , "港分館"@ja .
+data:branch-hillside a lib:Branch ; rdfs:label "Hillside Branch"@en , "丘分館"@ja .
+
+# --- Books ---------------------------------------------------------------------
+
+data:book-001 a lib:Book ;
+    lib:title "The Quiet Telescope"@en , "静かな望遠鏡"@ja ;
+    lib:writtenBy data:author-lindqvist ;
+    lib:hasSubject voc:sub-astronomy ;
+    lib:forAudience voc:aud-children ;
+    lib:acquiredOn "2024-03-12"^^xsd:date ;
+    lib:condition "Good" ;
+    lib:status "Available" .
+
+data:book-002 a lib:Book ;
+    lib:title "Moss and Lichen"@en ;
+    lib:writtenBy data:author-lindqvist , data:author-okafor ;
+    lib:hasSubject voc:sub-biology ;
+    lib:forAudience voc:aud-adults ;
+    lib:acquiredOn "2023-11-02"^^xsd:date ;
+    lib:status "OnLoan" .
+
+data:book-003 a lib:Book ;
+    lib:title "The Locked Lighthouse"@en , "閉ざされた灯台"@ja ;
+    lib:writtenBy data:author-moreau ;
+    lib:hasSubject voc:sub-crime ;
+    lib:forAudience voc:aud-adults ;
+    lib:acquiredOn "2022-06-20"^^xsd:date ;
+    lib:condition "Worn" ;
+    lib:status "Available" .
+
+data:book-004 a lib:Book ;
+    lib:title "Salt Road"@en ;
+    lib:writtenBy data:author-okafor ;
+    lib:hasSubject voc:sub-historical ;
+    lib:acquiredOn "2021-01-15"^^xsd:date ;
+    lib:status "Available" .
+
+data:book-005 a lib:Book ;
+    lib:title "Comets for Beginners"@en ;
+    lib:writtenBy data:author-moreau ;
+    lib:hasSubject voc:sub-astronomy ;
+    lib:acquiredOn "2015-09-01"^^xsd:date ;
+    lib:condition "Damaged" ;
+    lib:status "Withdrawn" ;
+    lib:hasDisposal data:disposal-01 .
+
+data:disposal-01 a lib:Disposal ; lib:disposedOn "2026-02-10"^^xsd:date .
+
+# Error: no author and no acquisition date (rule R1, twice)
+data:book-err-01 a lib:Book ;
+    lib:title "Untitled Donation"@en ;
+    lib:hasSubject voc:sub-fiction ;
+    lib:status "Available" .
+
+# Error: the subject is a text, not a concept (rule R2)
+data:book-err-02 a lib:Book ;
+    lib:title "Rockets at Dawn"@en ;
+    lib:writtenBy data:author-lindqvist ;
+    lib:hasSubject "Space stuff" ;
+    lib:acquiredOn "2025-05-05"^^xsd:date ;
+    lib:status "Available" .
+
+# Error: withdrawn without a disposal record (rule R4)
+data:book-err-03 a lib:Book ;
+    lib:title "The Vanished Atlas"@en ;
+    lib:writtenBy data:author-okafor ;
+    lib:hasSubject voc:sub-crime ;
+    lib:acquiredOn "2019-04-23"^^xsd:date ;
+    lib:status "Withdrawn" .
+
+# --- Events ----------------------------------------------------------------------
+
+data:event-01 a lib:Event ;
+    rdfs:label "Night sky reading"@en ;
+    lib:features data:book-001 , data:book-005 ;
+    lib:heldAt data:branch-harbour ;
+    lib:attendance "42"^^xsd:integer .
+
+data:event-02 a lib:Event ;
+    rdfs:label "Crime club"@en ;
+    lib:features data:book-003 ;
+    lib:heldAt data:branch-harbour ;
+    lib:attendance "18"^^xsd:integer .
+
+data:event-03 a lib:Event ;
+    rdfs:label "Moss walk"@en ;
+    lib:features data:book-002 ;
+    lib:heldAt data:branch-hillside ;
+    lib:attendance "25"^^xsd:integer .
+
+# --- Yearly branch reports -------------------------------------------------------
+
+data:report-2025-harbour a lib:BranchReport ;
+    lib:forBranch data:branch-harbour ;
+    lib:year "2025"^^xsd:gYear ;
+    lib:budgetEUR "142000.00"^^xsd:decimal ;
+    lib:visitors "30000"^^xsd:integer ;
+    lib:seatUsePct "81.5"^^xsd:decimal .
+
+# Error: a negative number of visitors (rule R3)
+data:report-2025-hillside-err a lib:BranchReport ;
+    lib:forBranch data:branch-hillside ;
+    lib:year "2025"^^xsd:gYear ;
+    lib:budgetEUR "89000.00"^^xsd:decimal ;
+    lib:visitors "-450"^^xsd:integer ;
+    lib:seatUsePct "76.0"^^xsd:decimal .

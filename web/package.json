@@ -1,0 +1,28 @@
+{
+  "name": "rdf-workbench-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "@codemirror/language": "6.13.1",
+    "@codemirror/legacy-modes": "6.5.5",
+    "@codemirror/lint": "6.9.8",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.43.15",
+    "@lezer/highlight": "1.2.5",
+    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "codemirror": "6.0.2",
+    "d3-force": "3.0.0",
+    "svelte": "5.59.1",
+    "vite": "8.3.8"
+  },
+  "overrides": {
+    "d3-dispatch": "3.0.1",
+    "d3-quadtree": "3.0.1",
+    "d3-timer": "3.0.1"
+  }
+}

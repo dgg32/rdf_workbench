@@ -1,0 +1,28 @@
+[project]
+name = "rdf-workbench"
+version = "0.1.0"
+description = "Local, single-user RDF workbench: browse, query, validate (SHACL) and edit named graphs."
+requires-python = ">=3.13,<3.14"
+# Exact pins; uv.lock pins the transitive dependencies.
+dependencies = [
+    "fastapi==0.165.0",
+    "owlrl==7.6.2",
+    "pyoxigraph==0.5.13",
+    "pyshacl==0.40.1",
+    "rdflib==7.6.0",
+    "uvicorn==0.54.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx==0.28.1",
+    "pytest==9.2.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]

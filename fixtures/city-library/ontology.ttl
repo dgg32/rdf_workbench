@@ -1,0 +1,79 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix lib:  <https://example.org/library/ontology/> .
+@prefix voc:  <https://example.org/library/vocabulary/> .
+@prefix data: <https://example.org/library/data/> .
+
+# City library demo: a small OWL ontology. All names and figures are invented.
+
+<https://example.org/library/ontology/> a owl:Ontology ;
+    rdfs:label "City library ontology"@en ;
+    owl:versionInfo "1.0.0" .
+
+# --- Classes ---------------------------------------------------------------
+
+prov:Entity a owl:Class ; rdfs:label "Entity"@en .
+
+lib:Book a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Book"@en , "図書"@ja ;
+    rdfs:comment "One title in the catalogue."@en .
+
+lib:Author a owl:Class ; rdfs:label "Author"@en , "著者"@ja .
+lib:Event a owl:Class ; rdfs:label "Event"@en , "イベント"@ja .
+lib:Branch a owl:Class ; rdfs:label "Branch"@en , "分館"@ja .
+lib:BranchReport a owl:Class ; rdfs:label "Branch Report"@en , "分館年報"@ja .
+lib:Disposal a owl:Class ; rdfs:label "Disposal"@en , "除籍処理"@ja .
+lib:Donation a owl:Class ; rdfs:label "Donation"@en , "寄贈"@ja .
+
+# Defined classes: a concept belongs to the class of its scheme.
+lib:Subject a owl:Class ;
+    rdfs:label "Subject"@en , "主題"@ja ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( skos:Concept
+        [ a owl:Restriction ; owl:onProperty skos:inScheme ; owl:hasValue voc:scheme-subject ] ) ] .
+
+lib:Audience a owl:Class ;
+    rdfs:label "Audience"@en , "対象読者"@ja ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( skos:Concept
+        [ a owl:Restriction ; owl:onProperty skos:inScheme ; owl:hasValue voc:scheme-audience ] ) ] .
+
+# --- Object properties -----------------------------------------------------
+
+lib:classifiedBy a owl:ObjectProperty ; rdfs:label "classified by"@en ; rdfs:range skos:Concept .
+
+lib:hasSubject a owl:ObjectProperty ;
+    rdfs:subPropertyOf lib:classifiedBy ;
+    rdfs:label "has subject"@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( lib:Book lib:Event ) ] ;
+    rdfs:range lib:Subject .
+
+lib:forAudience a owl:ObjectProperty ;
+    rdfs:subPropertyOf lib:classifiedBy ;
+    rdfs:label "for audience"@en ; rdfs:domain lib:Book ; rdfs:range lib:Audience .
+
+lib:writtenBy a owl:ObjectProperty ; rdfs:label "written by"@en ; rdfs:domain lib:Book ; rdfs:range lib:Author .
+lib:hasDisposal a owl:ObjectProperty ; rdfs:label "has disposal"@en ; rdfs:domain lib:Book ; rdfs:range lib:Disposal .
+lib:receivedIn a owl:ObjectProperty ; rdfs:label "received in"@en ; rdfs:domain lib:Book ; rdfs:range lib:Donation .
+lib:features a owl:ObjectProperty ; rdfs:label "features"@en ; rdfs:domain lib:Event ; rdfs:range lib:Book .
+lib:heldAt a owl:ObjectProperty ; rdfs:label "held at"@en ; rdfs:domain lib:Event ; rdfs:range lib:Branch .
+lib:forBranch a owl:ObjectProperty ; rdfs:label "for branch"@en ; rdfs:domain lib:BranchReport ; rdfs:range lib:Branch .
+
+# --- Datatype properties ---------------------------------------------------
+
+lib:title a owl:DatatypeProperty ; rdfs:label "title"@en ; rdfs:domain lib:Book ; rdfs:range rdf:langString .
+lib:acquiredOn a owl:DatatypeProperty ; rdfs:label "acquired on"@en ; rdfs:domain lib:Book ; rdfs:range xsd:date .
+lib:status a owl:DatatypeProperty ; rdfs:label "status"@en ; rdfs:domain lib:Book ; rdfs:range xsd:string .
+lib:condition a owl:DatatypeProperty ;
+    rdfs:label "condition"@en ; rdfs:domain lib:Book ;
+    rdfs:range [ a rdfs:Datatype ; owl:oneOf ( "Good" "Worn" "Damaged" ) ] .
+lib:attendance a owl:DatatypeProperty ; rdfs:label "attendance"@en ; rdfs:domain lib:Event ; rdfs:range xsd:integer .
+lib:year a owl:DatatypeProperty ; rdfs:label "year"@en ; rdfs:domain lib:BranchReport ; rdfs:range xsd:gYear .
+lib:visitors a owl:DatatypeProperty ; rdfs:label "visitors"@en ; rdfs:domain lib:BranchReport ; rdfs:range xsd:integer .
+lib:budgetEUR a owl:DatatypeProperty ; rdfs:label "budget (EUR)"@en ; rdfs:domain lib:BranchReport ; rdfs:range xsd:decimal .
+lib:seatUsePct a owl:DatatypeProperty ; rdfs:label "seat use (%)"@en ; rdfs:domain lib:BranchReport ; rdfs:range xsd:decimal .
+lib:disposedOn a owl:DatatypeProperty ; rdfs:label "disposed on"@en ; rdfs:domain lib:Disposal ; rdfs:range xsd:date .

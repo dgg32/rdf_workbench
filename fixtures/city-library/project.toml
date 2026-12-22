@@ -1,0 +1,43 @@
+# RDF Workbench project: City Library (demo dataset).
+# Each [[graph]] is one file loaded into one named graph.
+
+[project]
+name = "City Library"
+display_lang = "en"
+
+[[graph]]
+iri = "urn:graph:ontology"
+file = "ontology.ttl"
+role = "ontology"
+enabled = true
+
+[[graph]]
+iri = "urn:graph:vocabulary"
+file = "vocabulary.ttl"
+role = "vocabulary"
+enabled = true
+
+[[graph]]
+iri = "urn:graph:data"
+file = "data.ttl"
+role = "data"
+enabled = true
+
+[[graph]]
+iri = "urn:graph:shapes"
+file = "shapes.ttl"
+role = "shapes"
+enabled = true
+
+[[graph]]
+iri = "urn:graph:donation-example"
+file = "examples/donated-book.ttl"
+role = "data"
+enabled = false
+
+[validation]
+mode = "batch"
+use_inferred = false
+
+[reasoning]
+enabled = false
